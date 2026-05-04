@@ -7,34 +7,49 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import model.QLSVModel;
+import model.ThiSinh;
+import model.Tinh;
+
 import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JSeparator;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import java.awt.Font;
 import java.awt.event.ActionListener;
+import java.sql.Date;
+import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
+
+import controller.QLSVController;
+
 import javax.swing.JRadioButton;
 
 public class QLSVView extends JFrame {
 
 	private JPanel contentPane;
-	QLSVModel model;
-	private JTextField textField_1;
-	private JTable table;
-	private JTextField textField_ID1;
-	private JTextField textField_HovaTen;
-	private JTextField textField_NgaySinh;
-	private JTextField textField_Mon1;
-	private JTextField textField_Mon2;
-	private JTextField textField_Mon3;
+	public QLSVModel model;
+	public JTextField textField_1;
+	public JTable table;
+	public JTextField textField_ID1;
+	public JTextField textField_HovaTen;
+	public JTextField textField_NgaySinh;
+	public JTextField textField_Mon1;
+	public JTextField textField_Mon2;
+	public JTextField textField_Mon3;
+	public ButtonGroup btn_gioiTinh;
+	public JComboBox comboBox_QueQuan_1;
+	private JTable model_table;
+	public JRadioButton radioButton_Nam;
+	public JRadioButton radioButton_Nữ;
 	
 
 
@@ -55,6 +70,8 @@ public class QLSVView extends JFrame {
 		this.model = new QLSVModel();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 594, 538);
+		
+		ActionListener actionListener = new QLSVController(this);  
 		
 		JMenuBar menuBar_1 = new JMenuBar();
 		setJMenuBar(menuBar_1);
@@ -107,6 +124,11 @@ public class QLSVView extends JFrame {
 		contentPane.add(btnNewButton);
 		
 		JComboBox comboBox_QueQuan = new JComboBox();
+		ArrayList<Tinh> listTinh_1 = Tinh.getDSTinh();
+		comboBox_QueQuan.addItem(""); //Để rỗng lựa chọn
+		for (Tinh tinh : listTinh_1) {
+			comboBox_QueQuan.addItem(tinh.getTenTinh());
+		}
 		comboBox_QueQuan.setBounds(82, 11, 123, 27);
 		contentPane.add(comboBox_QueQuan);
 		
@@ -121,13 +143,9 @@ public class QLSVView extends JFrame {
 		table = new JTable();
 		table.setModel(new DefaultTableModel(
 			new Object[][] {
-				{null, null, null, null, null, null, null, null},
-				{null, null, null, null, null, null, null, null},
-				{null, null, null, null, null, null, null, null},
-				{null, null, null, null, null, null, null, null},
 			},
 			new String[] {
-				"STT", "M\u00E3 Th\u00ED Sinh", "H\u1ECD T\u00EAn", "Qu\u00EA Qu\u00E1n", "Gi\u1EDBi T\u00EDnh", "\u0110i\u1EC3m 1", "\u0110i\u1EC3m 2", "\u0110i\u1EC3m 3"
+				"M\u00E3 Th\u00ED Sinh", "H\u1ECD T\u00EAn", "Qu\u00EA Qu\u00E1n","Ngày sinh", "Gi\u1EDBi T\u00EDnh", "\u0110i\u1EC3m 1", "\u0110i\u1EC3m 2", "\u0110i\u1EC3m 3",
 			}
 		));
 
@@ -166,7 +184,13 @@ public class QLSVView extends JFrame {
 		label_HovaTen_1.setBounds(10, 347, 85, 27);
 		contentPane.add(label_HovaTen_1);
 		
-		JComboBox comboBox_QueQuan_1 = new JComboBox();
+		comboBox_QueQuan_1 = new JComboBox();
+		ArrayList<Tinh> listTinh_2 = Tinh.getDSTinh();
+		comboBox_QueQuan_1.addItem(""); //Để rỗng lựa chọn
+		for (Tinh tinh : listTinh_2) {
+			comboBox_QueQuan_1.addItem(tinh.getTenTinh());
+		}
+		
 		comboBox_QueQuan_1.setBounds(99, 347, 96, 22);
 		contentPane.add(comboBox_QueQuan_1);
 		
@@ -183,13 +207,17 @@ public class QLSVView extends JFrame {
 		labe_GioiTinh.setBounds(218, 271, 69, 27);
 		contentPane.add(labe_GioiTinh);
 		
-		JRadioButton rdbtnNewRadioButton = new JRadioButton("Nam");
-		rdbtnNewRadioButton.setBounds(290, 273, 71, 22);
-		contentPane.add(rdbtnNewRadioButton);
+		radioButton_Nam = new JRadioButton("Nam");
+		radioButton_Nam.setBounds(290, 273, 71, 22);
+		contentPane.add(radioButton_Nam);
 		
-		JRadioButton rdbtnN = new JRadioButton("Nữ");
-		rdbtnN.setBounds(363, 273, 75, 22);
-		contentPane.add(rdbtnN);
+		radioButton_Nữ = new JRadioButton("Nữ");
+		radioButton_Nữ.setBounds(363, 273, 75, 22);
+		contentPane.add(radioButton_Nữ);
+		
+        btn_gioiTinh = new ButtonGroup();
+		btn_gioiTinh.add(radioButton_Nam);
+		btn_gioiTinh.add(radioButton_Nữ);
 		
 		JLabel label_Mon1 = new JLabel("Môn 1");
 		label_Mon1.setBounds(218, 309, 85, 27);
@@ -219,26 +247,31 @@ public class QLSVView extends JFrame {
 		contentPane.add(textField_Mon3);
 		
 		JButton btnInsert = new JButton("Insert");
+		btnInsert.addActionListener(actionListener);
 		btnInsert.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		btnInsert.setBounds(10, 431, 78, 23);
 		contentPane.add(btnInsert);
 		
 		JButton btnUpdate = new JButton("Update");
+		btnUpdate.addActionListener(actionListener);
 		btnUpdate.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		btnUpdate.setBounds(98, 431, 81, 23);
 		contentPane.add(btnUpdate);
 		
 		JButton btnDelete = new JButton("Delete");
+		btnDelete.addActionListener(actionListener);
 		btnDelete.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		btnDelete.setBounds(189, 431, 84, 23);
 		contentPane.add(btnDelete);
 		
 		JButton btnSave = new JButton("Save");
+		btnSave.addActionListener(actionListener);
 		btnSave.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		btnSave.setBounds(283, 431, 78, 23);
 		contentPane.add(btnSave);
 		
 		JButton btnCancel = new JButton("Cancel");
+		btnCancel.addActionListener(actionListener);
 		btnCancel.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		btnCancel.setBounds(371, 431, 85, 23);
 		contentPane.add(btnCancel);
@@ -249,5 +282,102 @@ public class QLSVView extends JFrame {
 		
 		this.setVisible(true);
 
+	}
+
+	public void xoaForm() {
+		textField_1.setText("");
+		textField_ID1.setText("");
+		textField_HovaTen.setText("");
+		textField_NgaySinh.setText("");
+		textField_Mon1.setText("");
+		textField_Mon2.setText("");
+		textField_Mon3.setText("");
+		comboBox_QueQuan_1.setSelectedIndex(-1);
+		btn_gioiTinh.clearSelection();
+		
+		
+	}
+
+	public void insertOrUpdateThiSinh(ThiSinh ts) {
+	    DefaultTableModel model_table = (DefaultTableModel) table.getModel();
+
+	    if(this.model.kiemTraTonTai(ts)) {
+	        // ✅ ĐÃ TỒN TẠI → UPDATE
+	        this.model.update(ts);
+
+	        int soLuongDong = model_table.getRowCount();
+	        for (int i = 0; i < soLuongDong; i++) {
+	            String id = model_table.getValueAt(i, 0) + "";
+	            if(id.equals(ts.getMaThiSinh() + "")) {
+	                model_table.setValueAt(ts.getMaThiSinh()+"", i, 0);
+	                model_table.setValueAt(ts.getTenThiSinh()+"", i, 1);
+	                model_table.setValueAt(ts.getQueQuan().getTenTinh()+"", i, 2);
+	                model_table.setValueAt(ts.getNgaySinh().toString()+"", i, 3);
+	                model_table.setValueAt(ts.isGioiTinh()?"Nam":"Nữ", i, 4);
+	                model_table.setValueAt(ts.getDiemMon1()+"", i, 5);
+	                model_table.setValueAt(ts.getDiemMon2()+"", i, 6);
+	                model_table.setValueAt(ts.getDiemMon3()+"", i, 7);
+	                break;
+	            }
+	        }
+
+	    } else {
+	        // ✅ CHƯA TỒN TẠI → INSERT
+	        this.model.insert(ts);
+
+	        model_table.addRow(new Object[]{
+	            ts.getMaThiSinh()+"",
+	            ts.getTenThiSinh(),
+	            ts.getQueQuan().getTenTinh(),
+	            ts.getNgaySinh().toString(),
+	            (ts.isGioiTinh()?"Nam":"Nữ"),
+	            ts.getDiemMon1()+"",
+	            ts.getDiemMon2()+"",
+	            ts.getDiemMon3()+"",
+	        });
+	    }
+	}
+
+	public void updateThiSinh(ThiSinh ts) {
+		
+		
+	}
+
+	public void hienThiThongTinThiSinhDaChon() {
+	    DefaultTableModel model_table = (DefaultTableModel) table.getModel();
+	    int i_row = table.getSelectedRow();
+
+	    if (i_row == -1) {
+	        JOptionPane.showMessageDialog(this, "Vui lòng chọn 1 dòng trước!");
+	        return;
+	    }
+
+	    int maThiSinh = Integer.valueOf(model_table.getValueAt(i_row, 0)+"");
+	    String tenThiSinh = model_table.getValueAt(i_row, 1)+ "";
+	    Tinh tinh = Tinh.getTinhByTen(model_table.getValueAt(i_row, 2)+ "");
+	    String s_ngaySinh = model_table.getValueAt(i_row, 3)+ "";
+	    Date ngaySinh = Date.valueOf(s_ngaySinh);
+
+	    String textGioiTinh = model_table.getValueAt(i_row, 4)+ "";
+	    Boolean gioiTinh = textGioiTinh.equals("Nam");
+
+	    float diemMon1 = Float.valueOf(model_table.getValueAt(i_row, 5)+ "");
+	    float diemMon2 = Float.valueOf(model_table.getValueAt(i_row, 6)+ "");
+	    float diemMon3 = Float.valueOf(model_table.getValueAt(i_row, 7)+ "");
+
+	    this.textField_ID1.setText(maThiSinh+ "");
+	    this.textField_HovaTen.setText(tenThiSinh);
+	    this.comboBox_QueQuan_1.setSelectedItem(tinh.getTenTinh());
+	    this.textField_NgaySinh.setText(ngaySinh+ "");
+
+	    if (gioiTinh) {
+	        radioButton_Nam.setSelected(true);
+	    }else{
+	    	radioButton_Nữ.setSelected(true);
+	    }
+	
+	    this.textField_Mon1.setText(diemMon1+ "");
+	    this.textField_Mon2.setText(diemMon2+ "");
+	    this.textField_Mon3.setText(diemMon3+ "");
 	}
 }
