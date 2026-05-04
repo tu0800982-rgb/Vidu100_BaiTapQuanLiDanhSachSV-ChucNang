@@ -70,8 +70,8 @@ public class QLSVView extends JFrame {
 		this.model = new QLSVModel();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 594, 538);
-		
 		ActionListener actionListener = new QLSVController(this);  
+		
 		
 		JMenuBar menuBar_1 = new JMenuBar();
 		setJMenuBar(menuBar_1);
